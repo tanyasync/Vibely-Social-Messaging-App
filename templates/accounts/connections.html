@@ -1,0 +1,12 @@
+{% extends "app_base.html" %}
+{% block title %}@{{ person.username }}'s {{ kind }}{% endblock %}
+{% block content %}
+<a class="link-vb" href="{{ person.get_absolute_url }}"><i class="bi bi-arrow-left me-1"></i>@{{ person.username }}</a>
+<h1 class="page-title">{% if kind == "followers" %}Followers{% else %}Following{% endif %}</h1>
+{% if page_obj.object_list %}
+  <ul class="card-vb user-list">{% for person in page_obj %}{% include "partials/user_row.html" %}{% endfor %}</ul>
+{% else %}
+  {% include "partials/empty.html" with icon="people" heading="No one here yet" body="This list fills up as people follow each other." %}
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}

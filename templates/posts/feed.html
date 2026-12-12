@@ -1,0 +1,24 @@
+{% extends "app_base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1 class="page-title">Home</h1>
+{% url 'posts:create' as create_url %}
+{% include "partials/composer.html" with action=create_url submit_label="Publish" %}
+{% for post in page_obj %}
+  {% include "partials/post_card.html" %}
+{% empty %}
+  {% url 'accounts:explore' as explore_url %}
+  {% include "partials/empty.html" with icon="compass" heading="Your feed is quiet" body="Follow people to see their posts here, or publish your first one above." href=explore_url action="Find people" %}
+{% endfor %}
+{% include "partials/pagination.html" with prev_label="Newer" next_label="Older" %}
+{% endblock %}
+{% block rail %}
+  {{ block.super }}
+  {% if suggestions %}
+  <section class="card-vb">
+    <h2 class="rail-title">People to follow</h2>
+    <ul class="user-list compact">{% for person in suggestions %}{% include "partials/user_row.html" %}{% endfor %}</ul>
+    <a class="link-vb small" href="{% url 'accounts:explore' %}">See everyone</a>
+  </section>
+  {% endif %}
+{% endblock %}

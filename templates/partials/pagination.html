@@ -1,0 +1,11 @@
+{% if page_obj.has_other_pages %}
+<nav class="pager" aria-label="Pages">
+  {% if page_obj.has_previous %}
+    <a class="btn btn-soft" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"><i class="bi bi-arrow-left me-1"></i>{{ prev_label|default:"Previous" }}</a>
+  {% else %}<span></span>{% endif %}
+  <span class="muted small">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a class="btn btn-soft" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{{ next_label|default:"Next" }}<i class="bi bi-arrow-right ms-1"></i></a>
+  {% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

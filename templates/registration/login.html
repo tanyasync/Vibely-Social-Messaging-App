@@ -1,0 +1,14 @@
+{% extends "registration/auth_base.html" %}
+{% block title %}Log in{% endblock %}
+{% block form %}
+<h1>Welcome back</h1>
+<p class="muted">Log in to see what's new.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% for field in form %}{% include "partials/field.html" %}{% endfor %}
+  <button class="btn btn-vb btn-lg w-100">Log in</button>
+</form>
+<p class="mt-4">New here? <a class="link-vb" href="{% url 'accounts:register' %}">Create an account</a></p>
+{% endblock %}

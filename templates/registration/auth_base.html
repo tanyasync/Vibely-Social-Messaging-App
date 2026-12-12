@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body_class %}auth{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  <aside class="auth-art">
+    {% include "partials/orbit.html" %}
+    <p>Share your world</p>
+  </aside>
+  <main id="main" class="auth-form">
+    <div class="auth-box">
+      {% include "partials/brand.html" %}
+      {% block form %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

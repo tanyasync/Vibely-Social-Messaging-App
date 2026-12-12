@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load vibely %}
+{% block body %}
+<header class="topbar d-lg-none">
+  {% include "partials/brand.html" %}
+  <div class="d-flex align-items-center gap-2">
+    <a class="icon-btn" href="{% url 'accounts:edit_profile' %}" aria-label="Edit profile"><i class="bi bi-gear"></i></a>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+      <button class="icon-btn" aria-label="Log out"><i class="bi bi-box-arrow-right"></i></button>
+    </form>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar d-none d-lg-flex">
+    {% include "partials/brand.html" %}
+    <nav aria-label="Main">
+      {% nav_active 'posts:feed' as on_feed %}{% nav_active 'accounts:explore' as on_explore %}{% nav_active 'notifications:list' as on_alerts %}{% nav_active 'accounts:edit_profile' as on_settings %}
+      <a class="nav-item-vb {{ on_feed }}" href="{% url 'posts:feed' %}"><i class="bi bi-house{% if on_feed %}-fill{% endif %}"></i>Home</a>
+      <a class="nav-item-vb {{ on_explore }}" href="{% url 'accounts:explore' %}"><i class="bi bi-compass{% if on_explore %}-fill{% endif %}"></i>Explore</a>
+      <a class="nav-item-vb {{ on_alerts }}" href="{% url 'notifications:list' %}"><i class="bi bi-bell{% if on_alerts %}-fill{% endif %}"></i>Notifications
+        {% if unread_count %}<span class="count-pill" aria-label="{{ unread_count }} unread">{{ unread_count }}</span>{% endif %}</a>
+      <a class="nav-item-vb {% if request.path == request.user.get_absolute_url %}active{% endif %}" href="{{ request.user.get_absolute_url }}"><i class="bi bi-person{% if request.path == request.user.get_absolute_url %}-fill{% endif %}"></i>Profile</a>
+      <a class="nav-item-vb {{ on_settings }}" href="{% url 'accounts:edit_profile' %}"><i class="bi bi-gear{% if on_settings %}-fill{% endif %}"></i>Settings</a>
+    </nav>
+    <a class="btn btn-vb w-100" href="{% url 'posts:create' %}"><i class="bi bi-plus-lg me-2"></i>New post</a>
+    <div class="me-card">
+      <a href="{{ request.user.get_absolute_url }}" class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+        {% avatar request.user 40 %}<span class="fw-bold text-truncate">@{{ request.user.username }}</span>
+      </a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+        <button class="icon-btn" aria-label="Log out" title="Log out"><i class="bi bi-box-arrow-right"></i></button>
+      </form>
+    </div>
+  </aside>
+
+  <main id="main" class="main-col">{% block content %}{% endblock %}</main>
+
+  <aside class="rail d-none d-xl-block">{% block rail %}
+    <form class="search-pill" action="{% url 'accounts:explore' %}" role="search">
+      <i class="bi bi-search"></i>
+      <input type="search" name="q" maxlength="30" placeholder="Search usernames" aria-label="Search usernames">
+    </form>
+  {% endblock %}</aside>
+</div>
+
+<nav class="tabbar d-lg-none" aria-label="Main">
+  <a class="{% nav_active 'posts:feed' %}" href="{% url 'posts:feed' %}" aria-label="Home"><i class="bi bi-house"></i></a>
+  <a class="{% nav_active 'accounts:explore' %}" href="{% url 'accounts:explore' %}" aria-label="Explore"><i class="bi bi-compass"></i></a>
+  <a class="tab-create" href="{% url 'posts:create' %}" aria-label="New post"><i class="bi bi-plus-lg"></i></a>
+  <a class="{% nav_active 'notifications:list' %}" href="{% url 'notifications:list' %}" aria-label="Notifications{% if unread_count %}, {{ unread_count }} unread{% endif %}"><i class="bi bi-bell"></i>{% if unread_count %}<span class="count-pill">{{ unread_count }}</span>{% endif %}</a>
+  <a class="{% if request.path == request.user.get_absolute_url %}active{% endif %}" href="{{ request.user.get_absolute_url }}" aria-label="Profile">{% avatar request.user 28 %}</a>
+</nav>
+{% endblock %}

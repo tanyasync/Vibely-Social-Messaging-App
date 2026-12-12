@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6D3BEB">
+  <title>{% block title %}VIBELY{% endblock %} · VIBELY</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/vibely.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% block body %}{% endblock %}
+
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+    {% for message in messages %}
+      <div class="toast vb-toast" role="status" aria-live="polite" data-bs-delay="4000">
+        <div class="d-flex align-items-center">
+          <div class="toast-body"><i class="bi bi-{% if message.level_tag == 'error' %}exclamation-circle{% else %}check-circle{% endif %} me-2"></i>{{ message }}</div>
+          <button type="button" class="btn-close btn-close-white me-3 ms-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/vibely.js' %}"></script>
+</body>
+</html>

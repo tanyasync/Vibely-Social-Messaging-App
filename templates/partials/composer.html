@@ -1,0 +1,27 @@
+{% load vibely %}
+<form class="card-vb composer" method="post" enctype="multipart/form-data" action="{{ action }}" data-composer>
+  {% csrf_token %}
+  {% if form.non_field_errors or form.text.errors or form.image.errors %}
+    <div class="alert alert-danger" role="alert">{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}{% for error in form.text.errors %}<div>{{ error }}</div>{% endfor %}{% for error in form.image.errors %}<div>{{ error }}</div>{% endfor %}</div>
+  {% endif %}
+  <div class="d-flex gap-3">
+    {% avatar request.user 46 %}
+    <div class="flex-grow-1 min-w-0">{{ form.text }}</div>
+  </div>
+  <div class="image-preview d-none" data-preview>
+    <img alt="Selected image preview">
+    <button type="button" class="icon-btn" data-clear-image aria-label="Remove selected image"><i class="bi bi-x-lg"></i></button>
+  </div>
+  {% if post.image %}
+    <div class="current-image">
+      <img src="{{ post.image.url }}" alt="Current image">
+      <label class="form-check">{{ form.remove_image }} <span class="form-check-label">Remove current image</span></label>
+    </div>
+  {% endif %}
+  <div class="composer-bar">
+    <label class="chip" for="{{ form.image.id_for_label }}"><i class="bi bi-image"></i><span>{% if post.image %}Replace image{% else %}Add image{% endif %}</span></label>
+    {{ form.image }}
+    <span class="muted small ms-auto" data-counter-output></span>
+    <button class="btn btn-vb">{{ submit_label }}</button>
+  </div>
+</form>

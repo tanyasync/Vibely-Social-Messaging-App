@@ -1,0 +1,21 @@
+{% extends "app_base.html" %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+<h1 class="page-title">Explore</h1>
+<form class="search-pill large" action="{% url 'accounts:explore' %}" role="search">
+  <i class="bi bi-search"></i>
+  <input type="search" name="q" value="{{ query }}" maxlength="30" placeholder="Search by username" aria-label="Search by username">
+  <button class="btn btn-vb btn-sm">Search</button>
+</form>
+<h2 class="rail-title">{% if query %}Results for “{{ query }}” ({{ page_obj.paginator.count }}){% else %}Newest people{% endif %}</h2>
+{% if page_obj.object_list %}
+  <ul class="card-vb user-list">{% for person in page_obj %}{% include "partials/user_row.html" %}{% endfor %}</ul>
+{% elif query %}
+  {% url 'accounts:explore' as explore_url %}
+  {% include "partials/empty.html" with icon="search" heading="No usernames match" body="Check the spelling or try fewer letters." href=explore_url action="Show everyone" %}
+{% else %}
+  {% include "partials/empty.html" with icon="people" heading="You're the first one here" body="People appear here as they sign up." %}
+{% endif %}
+{% include "partials/pagination.html" %}
+{% endblock %}
+{% block rail %}{% endblock %}

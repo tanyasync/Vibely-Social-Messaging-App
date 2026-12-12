@@ -1,0 +1,16 @@
+{% extends "app_base.html" %}
+{% block title %}Delete post{% endblock %}
+{% block content %}
+<h1 class="page-title">Delete post</h1>
+<div class="card-vb">
+  <p class="fw-bold">Delete this post for good?</p>
+  <p class="muted">Its likes and comments go with it. This can't be undone.</p>
+  {% if post.text %}<blockquote class="quote">{{ post.text|truncatechars:200 }}</blockquote>{% endif %}
+  {% if post.image %}<img class="thumb" src="{{ post.image.url }}" alt="Image on this post">{% endif %}
+  <form method="post" class="d-flex gap-2 mt-3">
+    {% csrf_token %}
+    <button class="btn btn-danger">Delete post</button>
+    <a class="btn btn-soft" href="{{ post.get_absolute_url }}">Keep it</a>
+  </form>
+</div>
+{% endblock %}

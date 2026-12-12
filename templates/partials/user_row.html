@@ -1,0 +1,11 @@
+{% load vibely %}
+<li class="user-row">
+  <a href="{{ person.get_absolute_url }}" class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+    {% avatar person 48 %}
+    <span class="min-w-0">
+      <span class="d-block fw-bold text-truncate">@{{ person.username }}</span>
+      {% if person.bio %}<span class="d-block muted small text-truncate">{{ person.bio }}</span>{% endif %}
+    </span>
+  </a>
+  {% if person.pk != request.user.pk %}{% include "partials/follow_button.html" with is_followed=person.is_followed %}{% endif %}
+</li>

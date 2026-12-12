@@ -1,0 +1,34 @@
+{% extends "app_base.html" %}
+{% load vibely %}
+{% block title %}Post by @{{ post.author.username }}{% endblock %}
+{% block content %}
+<h1 class="page-title">Post</h1>
+{% include "partials/post_card.html" %}
+<section class="card-vb" id="comments">
+  <h2 class="rail-title">Comments ({{ post.comment_count }})</h2>
+  <form method="post" action="{{ post.get_absolute_url }}" class="comment-form">
+    {% csrf_token %}
+    <div class="d-flex gap-2">{{ form.text }}<button class="btn btn-vb">Comment</button></div>
+    {% for error in form.text.errors %}<div class="field-error" role="alert">{{ error }}</div>{% endfor %}
+  </form>
+  <ul class="comment-list">
+    {% for comment, can_delete in comments %}
+    <li id="comment-{{ comment.pk }}">
+      <a href="{{ comment.author.get_absolute_url }}" aria-label="{{ comment.author.username }}'s profile">{% avatar comment.author 36 %}</a>
+      <div class="min-w-0 flex-grow-1">
+        <div class="bubble"><a class="fw-bold" href="{{ comment.author.get_absolute_url }}">@{{ comment.author.username }}</a><div class="text-break">{{ comment.text }}</div></div>
+        <span class="muted small">{{ comment.created_at|ago }}</span>
+      </div>
+      {% if can_delete %}
+      <form method="post" action="{% url 'posts:delete_comment' comment.pk %}" data-confirm="Delete this comment?">
+        {% csrf_token %}
+        <button class="icon-btn" aria-label="Delete comment"><i class="bi bi-trash"></i></button>
+      </form>
+      {% endif %}
+    </li>
+    {% empty %}
+    <li class="muted">No comments yet. Start the conversation.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

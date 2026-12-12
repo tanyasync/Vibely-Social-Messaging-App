@@ -1,0 +1,37 @@
+{% extends "app_base.html" %}
+{% load vibely %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center gap-2">
+  <h1 class="page-title">Notifications</h1>
+  {% if unread_count %}
+  <form method="post" action="{% url 'notifications:read_all' %}">{% csrf_token %}
+    <button class="btn btn-soft btn-sm"><i class="bi bi-check2-all me-1"></i>Mark all as read</button>
+  </form>
+  {% endif %}
+</div>
+{% if page_obj.object_list %}
+<ul class="card-vb notice-list">
+  {% for item in page_obj %}
+  <li>
+    <form method="post" action="{% url 'notifications:open' item.pk %}">
+      {% csrf_token %}
+      <button class="notice {% if not item.is_read %}unread{% endif %}">
+        <span class="notice-avatar">{% avatar item.actor 46 %}
+          <span class="badge-icon kind-{{ item.kind }}"><i class="bi bi-{% if item.kind == 'like' %}heart-fill{% elif item.kind == 'comment' %}chat-fill{% else %}person-plus-fill{% endif %}"></i></span></span>
+        <span class="min-w-0 flex-grow-1">
+          <span class="d-block text-break"><strong>@{{ item.actor.username }}</strong>
+            {% if item.kind == 'like' %}liked your post{% elif item.kind == 'comment' %}commented: “{{ item.comment.text|truncatechars:80 }}”{% else %}started following you{% endif %}</span>
+          <span class="muted small">{{ item.created_at|ago }}</span>
+        </span>
+        {% if not item.is_read %}<span class="unread-dot"><span class="visually-hidden">Unread</span></span>{% endif %}
+      </button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+  {% include "partials/empty.html" with icon="bell" heading="Nothing new yet" body="Likes, comments and new followers will show up here." %}
+{% endif %}
+{% include "partials/pagination.html" with prev_label="Newer" next_label="Older" %}
+{% endblock %}

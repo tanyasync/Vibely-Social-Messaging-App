@@ -1,0 +1,11 @@
+<form method="post" action="{% url 'accounts:follow' person.username %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if is_followed %}
+    <input type="hidden" name="action" value="unfollow">
+    <button class="btn btn-soft btn-sm follow-btn is-following" aria-label="Unfollow {{ person.username }}"><span class="when-idle">Following</span><span class="when-hover">Unfollow</span></button>
+  {% else %}
+    <input type="hidden" name="action" value="follow">
+    <button class="btn btn-vb btn-sm follow-btn" aria-label="Follow {{ person.username }}">Follow</button>
+  {% endif %}
+</form>

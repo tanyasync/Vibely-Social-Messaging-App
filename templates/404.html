@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block body %}
+<main id="main" class="error-page">
+  <div class="mini-orbit" aria-hidden="true"><i class="bi bi-compass"></i></div>
+  <h1>Page not found</h1>
+  <p class="muted">It may have been deleted, or the link is wrong.</p>
+  <a class="btn btn-vb" href="{% url 'core:landing' %}">Go home</a>
+</main>
+{% endblock %}

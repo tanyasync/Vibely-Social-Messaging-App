@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Share your world{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block body %}
+<header class="landing-nav container">
+  {% include "partials/brand.html" %}
+  <div class="d-flex gap-2">
+    <a class="btn btn-link-vb" href="{% url 'accounts:login' %}">Log in</a>
+    <a class="btn btn-vb" href="{% url 'accounts:register' %}">Sign up</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero container">
+    <div class="hero-copy">
+      <h1>Share your world</h1>
+      <p>Post what you're up to, follow the people you care about, and see their updates in the order they happened.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="btn btn-vb btn-lg" href="{% url 'accounts:register' %}">Create your account</a>
+        <a class="btn btn-soft btn-lg" href="{% url 'accounts:login' %}">I already have one</a>
+      </div>
+    </div>
+    {% include "partials/orbit.html" %}
+  </section>
+
+  <section class="features container" aria-labelledby="features-title">
+    <h2 id="features-title">Small on noise, big on your people</h2>
+    <dl>
+      <div><dt><i class="bi bi-clock-history"></i>A feed in time order</dt><dd>Newest first, from the people you follow. No ranking tricks in between.</dd></div>
+      <div><dt><i class="bi bi-image"></i>Words and pictures</dt><dd>Share a thought, a photo, or both. Edit or delete it whenever you like.</dd></div>
+      <div><dt><i class="bi bi-chat-heart"></i>Replies that reach you</dt><dd>Likes, comments and new followers show up in your notifications.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="site-footer container">
+  <span>VIBELY. Share your world.</span>
+</footer>
+{% endblock %}
